@@ -51,8 +51,8 @@
             transition: width 0.3s ease;
         }
 
-        .nav-link:hover, .nav-link.active { color: #ffffff; }
-        .nav-link:hover::after, .nav-link.active::after { width: 100%; }
+        .nav-link:hover { color: #ffffff; }
+        .nav-link:hover::after { width: 100%; }
 
         /* Glowing Electric Blue Portrait Circle */
         .portrait-ring {
@@ -132,27 +132,6 @@
             box-shadow: 0 10px 32px rgba(22, 163, 74, 0.75);
         }
 
-        .social-circle {
-            width: 42px;
-            height: 42px;
-            border-radius: 50%;
-            border: 1.5px solid #3b82f6;
-            color: #3b82f6;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 16px;
-            transition: all 0.3s ease;
-            text-decoration: none;
-        }
-
-        .social-circle:hover {
-            background-color: #3b82f6;
-            color: #ffffff;
-            box-shadow: 0 0 20px rgba(59, 130, 246, 0.6);
-            transform: translateY(-3px);
-        }
-
         .dark-card {
             background: var(--card-bg);
             border: 1px solid rgba(255, 255, 255, 0.08);
@@ -166,7 +145,7 @@
             transform: translateY(-3px);
         }
 
-        /* Client Logo Badge */
+        /* Client Logo Pill Card (Designed cleanly for white-background logos on dark UI) */
         .logo-badge {
             background: #ffffff;
             border-radius: 16px;
@@ -244,7 +223,7 @@
 </head>
 <body class="min-h-screen flex flex-col justify-between">
 
-    <!-- STICKY TOP NAVIGATION BAR (Home - Intro - Portfolio - Reviews - Service - Contact - FAQ) -->
+    <!-- STICKY TOP NAVIGATION BAR -->
     <header class="w-full sticky top-0 z-50 bg-[#050507]/90 backdrop-blur-md border-b border-white/5">
         <div class="max-w-7xl mx-auto px-5 md:px-12 h-16 md:h-20 flex items-center justify-between">
             <a href="#home" class="cursor-pointer text-xl md:text-2xl font-extrabold tracking-tight select-none no-underline">
@@ -252,13 +231,12 @@
             </a>
 
             <!-- Desktop Navigation Menu -->
-            <nav class="hidden md:flex items-center gap-6">
-                <a href="#home" class="nav-link active">Home</a>
+            <nav class="hidden md:flex items-center gap-8">
+                <a href="#home" class="nav-link">Home</a>
                 <a href="#intro" class="nav-link">Intro</a>
                 <a href="#portfolio" class="nav-link">Portfolio</a>
                 <a href="#reviews" class="nav-link">Reviews</a>
-                <a href="#services" class="nav-link">Service</a>
-                <a href="#contact" class="nav-link">Contact</a>
+                <a href="#services" class="nav-link">Services</a>
                 <a href="#faq" class="nav-link">FAQ</a>
             </nav>
 
@@ -275,137 +253,135 @@
         <!-- Mobile Dropdown Menu -->
         <div id="mobile-menu" class="hidden md:hidden bg-[#0a0b10] border-b border-white/10 px-6 py-4 space-y-3">
             <a href="#home" onclick="toggleMobileMenu()" class="block text-sm font-semibold text-gray-200 hover:text-[#3b82f6]">Home</a>
-            <a href="#intro" onclick="toggleMobileMenu()" class="block text-sm font-semibold text-gray-200 hover:text-[#3b82f6]">Intro</a>
+            <a href="#intro" onclick="toggleMobileMenu()" class="block text-sm font-semibold text-gray-200 hover:text-[#3b82f6]">Meet Your Editor</a>
             <a href="#portfolio" onclick="toggleMobileMenu()" class="block text-sm font-semibold text-gray-200 hover:text-[#3b82f6]">Portfolio</a>
-            <a href="#reviews" onclick="toggleMobileMenu()" class="block text-sm font-semibold text-gray-200 hover:text-[#3b82f6]">Reviews</a>
-            <a href="#services" onclick="toggleMobileMenu()" class="block text-sm font-semibold text-gray-200 hover:text-[#3b82f6]">Service</a>
-            <a href="#contact" onclick="toggleMobileMenu()" class="block text-sm font-semibold text-gray-200 hover:text-[#3b82f6]">Contact</a>
+            <a href="#reviews" onclick="toggleMobileMenu()" class="block text-sm font-semibold text-gray-200 hover:text-[#3b82f6]">Client Reviews</a>
+            <a href="#services" onclick="toggleMobileMenu()" class="block text-sm font-semibold text-gray-200 hover:text-[#3b82f6]">Services & Process</a>
             <a href="#faq" onclick="toggleMobileMenu()" class="block text-sm font-semibold text-gray-200 hover:text-[#3b82f6]">FAQ</a>
         </div>
     </header>
 
-    <!-- MAIN CONTENT CONTAINER (Exact Section Order: Home -> Intro -> Portfolio -> Reviews -> Service -> Contact -> FAQ) -->
-    <main class="flex-grow space-y-20 md:space-y-32 pb-20">
+    <!-- MAIN SINGLE-PAGE SCROLL CONTENT -->
+    <main class="flex-grow">
 
-        <!-- ==================== 1. HOME ==================== -->
-        <section id="home" class="w-full max-w-7xl mx-auto px-6 md:px-12 pt-16 md:pt-24">
-            <div class="flex flex-col-reverse md:flex-row items-center justify-between gap-10 md:gap-16">
+        <!-- ==================== 1. HERO SECTION ==================== -->
+        <section id="home" class="w-full max-w-6xl mx-auto px-6 md:px-12 pt-10 pb-10 md:pt-16 md:pb-14">
+            <div class="flex flex-col-reverse md:flex-row items-center justify-between gap-10 md:gap-14">
                 
-                <div class="w-full md:w-[58%] text-center md:text-left space-y-4">
-                    <div class="inline-flex items-center gap-2 bg-[#3b82f6]/10 border border-[#3b82f6]/30 px-3.5 py-1 rounded-full mx-auto md:mx-0">
+                <!-- Left Column: Text, Bio & Immediate Stats -->
+                <div class="w-full md:w-[60%] text-center md:text-left space-y-4">
+                    <div class="inline-flex items-center gap-2 bg-[#3b82f6]/10 border border-[#3b82f6]/30 px-3.5 py-1 rounded-full">
                         <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
                         <span class="text-[#3b82f6] font-bold text-[11px] uppercase tracking-wider">Available for Agencies & Creators</span>
                     </div>
                     
-                    <h1 class="text-3xl sm:text-4xl md:text-6xl font-extrabold leading-tight">
-                        I'm <span class="text-[#3b82f6]">Temesgen Mengesha</span>
+                    <h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold leading-tight tracking-tight">
+                        TEMESGEN <span class="text-[#3b82f6]">MENGESHA</span>
                     </h1>
                     
-                    <h2 class="text-lg sm:text-xl md:text-3xl font-bold text-gray-200">
+                    <h2 class="text-base sm:text-lg md:text-2xl font-bold text-gray-200">
                         Short-Form Video Editor & <span class="text-[#3b82f6]">Creative Strategist</span>
                     </h2>
                     
-                    <p class="text-gray-300 text-xs sm:text-sm md:text-base leading-relaxed max-w-2xl mx-auto md:mx-0">
-                        I help international brands and creators scale across TikTok, Reels, and YouTube Shorts. Specializing in high-retention talking-head videos, performance Meta ads, and direct-response UGC — engineered with dynamic pacing and custom motion graphics.
+                    <p class="text-gray-400 text-xs sm:text-sm md:text-base leading-relaxed max-w-2xl mx-auto md:mx-0">
+                        I help brands, agencies, and creators turn <span class="text-[#3b82f6] font-semibold">talking-head</span> & <span class="text-[#3b82f6] font-semibold">e-commerce</span> videos along with <span class="text-[#3b82f6] font-semibold">Meta ads</span> & <span class="text-[#3b82f6] font-semibold">UGC</span> into high-retention content. I collaborate closely to understand your brand and agency goals, and when you have larger batches or high-volume campaigns, I ensure fast, consistent delivery.
                     </p>
 
-                    <div class="pt-2 flex flex-wrap items-center justify-center md:justify-start gap-4">
-                        <a href="#contact" class="btn-blue px-7 py-3 text-xs md:text-sm no-underline inline-block">
-                            Let's talk
-                        </a>
-                        <a href="#portfolio" class="px-6 py-3 rounded-full border border-white/20 hover:border-[#3b82f6] text-white hover:text-[#3b82f6] font-semibold text-xs md:text-sm transition no-underline inline-block">
-                            View Portfolio
-                        </a>
+                    <!-- Immediate Credibility Stats -->
+                    <div class="grid grid-cols-3 gap-3 max-w-md mx-auto md:mx-0 pt-2">
+                        <div class="dark-card py-3 px-2 text-center">
+                            <p class="text-xl md:text-2xl font-black text-white">250+</p>
+                            <p class="text-[9px] md:text-[10px] uppercase tracking-wider text-[#3b82f6] font-bold">Videos Delivered</p>
+                        </div>
+                        <div class="dark-card py-3 px-2 text-center">
+                            <p class="text-xl md:text-2xl font-black text-white">85%+</p>
+                            <p class="text-[9px] md:text-[10px] uppercase tracking-wider text-emerald-400 font-bold">High Retention</p>
+                        </div>
+                        <div class="dark-card py-3 px-2 text-center">
+                            <p class="text-xl md:text-2xl font-black text-white">100%</p>
+                            <p class="text-[9px] md:text-[10px] uppercase tracking-wider text-[#3b82f6] font-bold">Job Success</p>
+                        </div>
                     </div>
 
-                    <div class="pt-2 flex items-center justify-center md:justify-start gap-3">
-                        <a href="https://www.upwork.com/freelancers/~0130453a58feda9741" target="_blank" rel="noopener noreferrer" class="social-circle" title="Upwork">
-                            <i class="fab fa-upwork"></i>
+                    <!-- Action Buttons -->
+                    <div class="pt-3 flex flex-wrap items-center justify-center md:justify-start gap-3">
+                        <a href="#portfolio" class="btn-blue px-7 py-3 text-xs md:text-sm no-underline">
+                            Explore Portfolio <i class="fas fa-arrow-down ml-1.5 text-xs"></i>
                         </a>
-                        <a href="https://wa.me/251931085360" target="_blank" rel="noopener noreferrer" class="social-circle" title="WhatsApp">
-                            <i class="fab fa-whatsapp"></i>
-                        </a>
-                        <a href="https://www.linkedin.com/in/temesgen-mengesha-6b7a1b43a" target="_blank" rel="noopener noreferrer" class="social-circle" title="LinkedIn">
-                            <i class="fab fa-linkedin-in"></i>
-                        </a>
-                        <a href="mailto:tomicreative8@gmail.com" class="social-circle" title="Email">
-                            <i class="fas fa-envelope"></i>
+                        <a href="https://www.upwork.com/freelancers/~0130453a58feda9741" target="_blank" rel="noopener noreferrer" class="px-6 py-3 rounded-full border border-white/15 hover:border-[#3b82f6] text-white hover:text-[#3b82f6] font-semibold text-xs md:text-sm transition no-underline inline-flex items-center gap-2">
+                            <i class="fab fa-upwork"></i> Upwork Profile
                         </a>
                     </div>
                 </div>
 
-                <div class="w-full md:w-[42%] flex justify-center md:justify-end">
+                <!-- Right Column: Glowing Electric Blue Portrait Circle -->
+                <div class="w-full md:w-[40%] flex justify-center md:justify-end">
                     <div class="portrait-ring">
                         <img src="me.jpg" alt="Temesgen Mengesha - Tomi Creative">
                     </div>
                 </div>
 
             </div>
+        </section>
 
-            <div class="mt-16 max-w-4xl mx-auto">
-                <div class="dark-card p-6 md:p-7 border-white/10 text-center">
-                    <p class="text-[10px] md:text-xs font-bold uppercase tracking-[3.5px] text-gray-400 mb-5">
-                        Trusted By Growing Brands & US Agencies
-                    </p>
-                    <div class="flex flex-wrap items-center justify-center gap-6 md:gap-10">
-                        <div class="logo-badge" title="Harmony Turbines">
-                            <img src="harmony_logo.jpg" alt="Harmony Turbines Logo">
-                        </div>
-                        <div class="logo-badge" title="Blue Energy Group">
-                            <img src="blue_energy_logo.png" alt="Blue Energy Group Logo">
-                        </div>
+        <!-- ==================== TRUSTED BY / BRANDS I WORK WITH ==================== -->
+        <section class="w-full max-w-4xl mx-auto px-6 md:px-12 pb-10">
+            <div class="dark-card p-6 md:p-7 border-white/10 text-center">
+                <p class="text-[10px] md:text-xs font-bold uppercase tracking-[3.5px] text-gray-400 mb-5">
+                    Trusted By Growing Brands & US Agencies
+                </p>
+                <div class="flex flex-wrap items-center justify-center gap-6 md:gap-10">
+                    <!-- Harmony Turbines Logo -->
+                    <div class="logo-badge" title="Harmony Turbines">
+                        <img src="harmony_logo.jpg" alt="Harmony Turbines Logo">
+                    </div>
+                    <!-- Blue Energy Group Logo -->
+                    <div class="logo-badge" title="Blue Energy Group">
+                        <img src="blue_energy_logo.png" alt="Blue Energy Group Logo">
+                    </div>
+                    <!-- Vital Mission Logo -->
+                    <div class="logo-badge" title="Vital Mission">
+                        <img src="vital_mission_logo.png" alt="Vital Mission Logo">
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- ==================== 2. INTRO ==================== -->
-        <section id="intro" class="w-full max-w-5xl mx-auto px-6 md:px-12 pt-10">
-            <div class="text-center mb-10">
-                <span class="text-[#3b82f6] text-xs font-bold uppercase tracking-[4px]">Get To Know Me</span>
-                <h2 class="text-3xl md:text-5xl font-extrabold mt-2">About <span class="text-[#3b82f6]">Tomi Creative</span></h2>
+        <!-- ==================== 2. MEET YOUR EDITOR (INTRO VIDEO) ==================== -->
+        <section id="intro" class="w-full max-w-4xl mx-auto px-6 md:px-12 py-8">
+            <div class="text-center mb-5">
+                <span class="text-[#3b82f6] text-xs font-bold uppercase tracking-[4px]">✦ Meet Your Editor ✦</span>
             </div>
-
-            <div class="grid grid-cols-3 gap-4 md:gap-8 max-w-3xl mx-auto mb-12">
-                <div class="dark-card p-6 text-center">
-                    <p class="text-2xl md:text-4xl font-black text-white">250+</p>
-                    <p class="text-[10px] md:text-xs uppercase tracking-wider text-[#3b82f6] font-bold mt-1">Videos Delivered</p>
-                </div>
-                <div class="dark-card p-6 text-center">
-                    <p class="text-2xl md:text-4xl font-black text-white">85%+</p>
-                    <p class="text-[10px] md:text-xs uppercase tracking-wider text-emerald-400 font-bold mt-1">High Retention</p>
-                </div>
-                <div class="dark-card p-6 text-center">
-                    <p class="text-2xl md:text-4xl font-black text-white">100%</p>
-                    <p class="text-[10px] md:text-xs uppercase tracking-wider text-[#3b82f6] font-bold mt-1">Job Success</p>
-                </div>
-            </div>
-
-            <div class="max-w-3xl mx-auto">
-                <h3 class="text-center text-sm uppercase tracking-[4px] text-gray-400 font-bold mb-5">✦ Meet Your Editor ✦</h3>
-                <div class="dark-card p-2.5 border-[#3b82f6]/40">
-                    <div class="intro-container">
-                        <iframe src="https://www.youtube.com/embed/8mFD6nYudLk" loading="lazy" allowfullscreen></iframe>
-                    </div>
+            <div class="dark-card p-2.5 md:p-3 border-[#3b82f6]/35 shadow-2xl">
+                <div class="intro-container">
+                    <iframe src="https://www.youtube.com/embed/8mFD6nYudLk" title="Introduction - Tomi Creative" loading="lazy" allowfullscreen></iframe>
                 </div>
             </div>
         </section>
 
-        <!-- ==================== 3. PORTFOLIO ==================== -->
-        <section id="portfolio" class="w-full max-w-6xl mx-auto px-6 md:px-12 pt-10">
+        <!-- ==================== 3. FEATURED PORTFOLIO (ALL 3 CATEGORIES) ==================== -->
+        <section id="portfolio" class="w-full max-w-6xl mx-auto px-6 md:px-12 py-16">
             <div class="text-center mb-8">
-                <span class="text-[#3b82f6] text-xs font-bold uppercase tracking-[4px]">Featured Work</span>
+                <span class="text-[#3b82f6] text-xs font-bold uppercase tracking-[4px]">Explore My Featured Projects</span>
                 <h2 class="text-3xl md:text-5xl font-extrabold mt-2">Featured <span class="text-[#3b82f6]">Portfolio</span></h2>
             </div>
 
-            <div class="flex flex-wrap justify-center gap-3 mb-12">
-                <button onclick="filterCategory('talking-head')" id="btn-talking-head" class="tab-btn active px-6 py-2.5 rounded-full font-bold text-xs uppercase tracking-wider cursor-pointer">Talking Head / E-Com</button>
-                <button onclick="filterCategory('meta-ads')" id="btn-meta-ads" class="tab-btn px-6 py-2.5 rounded-full font-bold text-xs uppercase tracking-wider cursor-pointer">Meta Ads / UGC</button>
-                <button onclick="filterCategory('before-after')" id="btn-before-after" class="tab-btn px-6 py-2.5 rounded-full font-bold text-xs uppercase tracking-wider cursor-pointer">Before & After</button>
+            <!-- Category Tabs -->
+            <div class="flex flex-wrap justify-center gap-3 mb-10">
+                <button onclick="filterCategory('talking-head')" id="btn-talking-head" class="tab-btn active px-5 py-2.5 rounded-full font-bold text-xs uppercase tracking-wider cursor-pointer">
+                    Talking Head / E-Com
+                </button>
+                <button onclick="filterCategory('meta-ads')" id="btn-meta-ads" class="tab-btn px-5 py-2.5 rounded-full font-bold text-xs uppercase tracking-wider cursor-pointer">
+                    Meta Ads / UGC
+                </button>
+                <button onclick="filterCategory('before-after')" id="btn-before-after" class="tab-btn px-5 py-2.5 rounded-full font-bold text-xs uppercase tracking-wider cursor-pointer">
+                    Before & After
+                </button>
             </div>
 
+            <!-- Tab 1: Talking Head / E-Commerce -->
             <div id="section-talking-head" class="category-group">
-                <div class="grid grid-cols-2 md:grid-cols-3 gap-5 md:gap-7 max-w-4xl mx-auto">
+                <div class="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-7 max-w-4xl mx-auto">
                     <div class="dark-card p-2"><div class="video-container"><iframe src="https://www.youtube.com/embed/s90AxiHl4YU" loading="lazy" allowfullscreen></iframe></div></div>
                     <div class="dark-card p-2"><div class="video-container"><iframe src="https://www.youtube.com/embed/jWjXkw4oJDI" loading="lazy" allowfullscreen></iframe></div></div>
                     <div class="dark-card p-2"><div class="video-container"><iframe src="https://www.youtube.com/embed/cCBRMhCYYfY" loading="lazy" allowfullscreen></iframe></div></div>
@@ -415,8 +391,9 @@
                 </div>
             </div>
 
+            <!-- Tab 2: Meta Ads / UGC -->
             <div id="section-meta-ads" class="category-group hidden">
-                <div class="grid grid-cols-2 md:grid-cols-3 gap-5 md:gap-7 max-w-4xl mx-auto">
+                <div class="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-7 max-w-4xl mx-auto">
                     <div class="dark-card p-2"><div class="video-container"><iframe src="https://www.youtube.com/embed/oq1aj2udEKI" loading="lazy" allowfullscreen></iframe></div></div>
                     <div class="dark-card p-2"><div class="video-container"><iframe src="https://www.youtube.com/embed/GGThGPpNskA" loading="lazy" allowfullscreen></iframe></div></div>
                     <div class="dark-card p-2"><div class="video-container"><iframe src="https://www.youtube.com/embed/YdnC51kAj-Y" loading="lazy" allowfullscreen></iframe></div></div>
@@ -426,182 +403,185 @@
                 </div>
             </div>
 
+            <!-- Tab 3: Before & After -->
             <div id="section-before-after" class="category-group hidden">
-                <div class="grid grid-cols-2 md:grid-cols-3 gap-5 md:gap-7 max-w-4xl mx-auto">
+                <div class="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-7 max-w-4xl mx-auto">
                     <div class="dark-card p-2"><div class="video-container"><iframe src="https://www.youtube.com/embed/CiyOsYsU2rE" loading="lazy" allowfullscreen></iframe></div></div>
-                    <div class="dark-card p-2"><div class="video-container"><iframe src="https://www.youtube.com/embed/Ox2M3sUPEyQ" loading="lazy" allowfullscreen></iframe></div></div>
+                    <div class="dark-card p-2"><div class="video-container"><iframe src="https://www.youtube.com/embed/zSSIlOwMilw" loading="lazy" allowfullscreen></iframe></div></div>
                     <div class="dark-card p-2"><div class="video-container"><iframe src="https://www.youtube.com/embed/0VyMs80wgcM" loading="lazy" allowfullscreen></iframe></div></div>
                 </div>
             </div>
         </section>
 
-        <!-- ==================== 4. REVIEWS ==================== -->
-        <section id="reviews" class="w-full max-w-6xl mx-auto px-6 md:px-12 pt-10">
-            <div class="text-center mb-12">
-                <span class="text-[#3b82f6] text-xs font-bold uppercase tracking-[4px]">Success On Upwork</span>
-                <h2 class="text-3xl md:text-5xl font-extrabold mt-2">Verified Client <span class="text-[#3b82f6]">Reviews</span></h2>
+        <!-- ==================== 4. SERVICES & WORKFLOW ==================== -->
+        <section id="services" class="w-full max-w-6xl mx-auto px-6 md:px-12 py-14 border-t border-white/5">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+                <!-- Premium Toolkit -->
+                <div class="dark-card p-7 md:p-8">
+                    <h3 class="text-[#3b82f6] font-bold text-xs uppercase tracking-[3px] mb-6">Premium Toolkit</h3>
+                    <div class="grid grid-cols-2 gap-5">
+                        <div class="bg-[#12141c] border border-white/10 rounded-2xl p-6 text-center hover:border-[#3b82f6] transition">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/4/40/Adobe_Premiere_Pro_CC_icon.svg" class="w-12 md:w-14 mx-auto mb-3" alt="Adobe Premiere Pro">
+                            <p class="text-xs font-bold uppercase tracking-wider">Premiere Pro</p>
+                        </div>
+                        <div class="bg-[#12141c] border border-white/10 rounded-2xl p-6 text-center hover:border-[#3b82f6] transition">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/c/cb/Adobe_After_Effects_CC_icon.svg" class="w-12 md:w-14 mx-auto mb-3" alt="Adobe After Effects">
+                            <p class="text-xs font-bold uppercase tracking-wider">After Effects</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Strategic Expertise -->
+                <div class="dark-card p-7 md:p-8">
+                    <h3 class="text-[#3b82f6] font-bold text-xs uppercase tracking-[3px] mb-6">Strategic Expertise</h3>
+                    <ul class="space-y-3 text-xs md:text-sm text-gray-300 font-medium">
+                        <li class="flex items-center gap-3"><i class="fas fa-bolt text-[#3b82f6]"></i> High-Retention Viral Editing</li>
+                        <li class="flex items-center gap-3"><i class="fas fa-bolt text-[#3b82f6]"></i> Psychology-Based 3-Second Hooks</li>
+                        <li class="flex items-center gap-3"><i class="fas fa-bolt text-[#3b82f6]"></i> Pattern Interrupt Transitions</li>
+                        <li class="flex items-center gap-3"><i class="fas fa-bolt text-[#3b82f6]"></i> Dynamic & Trendy Typography</li>
+                        <li class="flex items-center gap-3"><i class="fas fa-bolt text-[#3b82f6]"></i> Cinematic Color Grading & Sound Design</li>
+                        <li class="flex items-center gap-3"><i class="fas fa-bolt text-[#3b82f6]"></i> Direct-Response Meta Ads & UGC Pacing</li>
+                    </ul>
+                </div>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-10">
+            <!-- 3-Step Workflow -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="dark-card p-7 text-center">
+                    <i class="fas fa-cloud-upload-alt text-[#3b82f6] text-2xl mb-3"></i>
+                    <h4 class="font-bold text-xs uppercase tracking-wider mb-2">1. Send Assets</h4>
+                    <p class="text-gray-400 text-xs leading-relaxed">Upload your raw footage and brief through Upwork or Google Drive.</p>
+                </div>
+                <div class="dark-card p-7 text-center border-[#3b82f6]/35">
+                    <i class="fas fa-magic text-[#3b82f6] text-2xl mb-3"></i>
+                    <h4 class="font-bold text-xs uppercase tracking-wider mb-2">2. Magic Happens</h4>
+                    <p class="text-gray-400 text-xs leading-relaxed">I apply viral hooks, clean sound design, and custom motion graphics.</p>
+                </div>
+                <div class="dark-card p-7 text-center">
+                    <i class="fas fa-rocket text-[#3b82f6] text-2xl mb-3"></i>
+                    <h4 class="font-bold text-xs uppercase tracking-wider mb-2">3. Go Viral</h4>
+                    <p class="text-gray-400 text-xs leading-relaxed">Receive your high-retention video ready to publish and scale.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 5. SUCCESS ON UPWORK (SOCIAL PROOF) ==================== -->
+        <section id="reviews" class="w-full max-w-6xl mx-auto px-6 md:px-12 py-14 border-t border-white/5">
+            <div class="text-center mb-10">
+                <span class="text-[#3b82f6] text-xs font-bold uppercase tracking-[4px]">Success On Upwork (Social Proof)</span>
+                <h2 class="text-2xl md:text-4xl font-extrabold mt-2">Verified Client <span class="text-[#3b82f6]">Reviews</span></h2>
+            </div>
+
+            <!-- Verified Screenshot Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
                 <div class="dark-card p-5">
                     <p class="text-xs text-[#3b82f6] font-bold uppercase mb-3">Recent Project (Short-Form Expert)</p>
                     <img src="cindy_feedback.png" class="w-full rounded-xl mb-4" alt="Upwork Client Cindy Feedback">
-                    <div class="flex gap-2">
-                        <span class="text-xs bg-white/10 px-3 py-1 rounded-full text-gray-300">Clear Communicator</span>
-                        <span class="text-xs bg-white/10 px-3 py-1 rounded-full text-gray-300">High Quality</span>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="text-[11px] bg-white/10 px-3 py-1 rounded-full text-gray-300">Clear Communicator</span>
+                        <span class="text-[11px] bg-white/10 px-3 py-1 rounded-full text-gray-300">High Quality</span>
                     </div>
                 </div>
 
                 <div class="dark-card p-5">
                     <p class="text-xs text-emerald-400 font-bold uppercase mb-3">UGC & Viral Strategy Specialist</p>
                     <img src="alice_feedback.png" class="w-full rounded-xl mb-4" alt="Upwork Client Alice Feedback">
-                    <div class="flex gap-2">
-                        <span class="text-xs bg-white/10 px-3 py-1 rounded-full text-gray-300">Committed to Quality</span>
-                        <span class="text-xs bg-white/10 px-3 py-1 rounded-full text-gray-300">Solution Oriented</span>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="text-[11px] bg-white/10 px-3 py-1 rounded-full text-gray-300">Committed to Quality</span>
+                        <span class="text-[11px] bg-white/10 px-3 py-1 rounded-full text-gray-300">Solution Oriented</span>
                     </div>
                 </div>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <!-- 3 Mini 5-Star Highlight Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
                 <div class="dark-card p-6 text-center">
-                    <div class="flex justify-center gap-1 text-yellow-500 mb-3 text-xs"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
-                    <p class="text-gray-300 italic text-xs mb-4 leading-relaxed">"Exceptional quality and fast delivery. Understands the vision perfectly."</p>
-                    <p class="font-bold text-[#3b82f6] text-xs uppercase">Upwork Verified Review</p>
+                    <div class="text-amber-400 text-xs mb-2">★★★★★</div>
+                    <p class="text-gray-300 text-xs italic mb-3">"Exceptional quality and fast delivery. Understands the vision perfectly."</p>
+                    <p class="text-[10px] font-bold text-[#3b82f6] uppercase tracking-wider">Upwork Verified Review</p>
                 </div>
                 <div class="dark-card p-6 text-center">
-                    <div class="flex justify-center gap-1 text-yellow-500 mb-3 text-xs"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
-                    <p class="text-gray-300 italic text-xs mb-4">"He understands viral trends and hooks. Engagement went up significantly!"</p>
-                    <p class="font-bold text-[#3b82f6] text-xs uppercase">Jason D. • Influencer</p>
+                    <div class="text-amber-400 text-xs mb-2">★★★★★</div>
+                    <p class="text-gray-300 text-xs italic mb-3">"He understands viral trends and hooks. Engagement went up significantly!"</p>
+                    <p class="text-[10px] font-bold text-[#3b82f6] uppercase tracking-wider">Jason D. • Influencer</p>
                 </div>
                 <div class="dark-card p-6 text-center">
-                    <div class="flex justify-center gap-1 text-yellow-500 mb-3 text-xs"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
-                    <p class="text-gray-300 italic text-xs mb-4">"Incredible storytelling. Fast, professional, and very creative."</p>
-                    <p class="font-bold text-[#3b82f6] text-xs uppercase">Mark K. • Creator</p>
+                    <div class="text-amber-400 text-xs mb-2">★★★★★</div>
+                    <p class="text-gray-300 text-xs italic mb-3">"Incredible storytelling. Fast, professional, and very creative."</p>
+                    <p class="text-[10px] font-bold text-[#3b82f6] uppercase tracking-wider">Mark K. • Creator</p>
                 </div>
             </div>
         </section>
 
-        <!-- ==================== 5. SERVICE ==================== -->
-        <section id="services" class="w-full max-w-6xl mx-auto px-6 md:px-12 pt-10">
-            <div class="text-center mb-12">
-                <span class="text-[#3b82f6] text-xs font-bold uppercase tracking-[4px]">What I Offer</span>
-                <h2 class="text-3xl md:text-5xl font-extrabold mt-2">Services & <span class="text-[#3b82f6]">Workflow</span></h2>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-14">
-                <div class="dark-card p-8">
-                    <h3 class="text-[#3b82f6] font-bold text-sm uppercase tracking-widest mb-6">Premium Toolkit</h3>
-                    <div class="grid grid-cols-2 gap-6">
-                        <div class="bg-[#12141c] border border-white/10 rounded-2xl p-6 text-center hover:border-[#3b82f6] transition">
-                            <img src="https://upload.wikimedia.org/wikipedia/commons/4/40/Adobe_Premiere_Pro_CC_icon.svg" class="w-14 mx-auto mb-4" alt="Adobe Premiere Pro">
-                            <p class="text-xs font-bold uppercase">Premiere Pro</p>
-                        </div>
-                        <div class="bg-[#12141c] border border-white/10 rounded-2xl p-6 text-center hover:border-[#3b82f6] transition">
-                            <img src="https://upload.wikimedia.org/wikipedia/commons/c/cb/Adobe_After_Effects_CC_icon.svg" class="w-14 mx-auto mb-4" alt="Adobe After Effects">
-                            <p class="text-xs font-bold uppercase">After Effects</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="dark-card p-8">
-                    <h3 class="text-[#3b82f6] font-bold text-sm uppercase tracking-widest mb-6">Strategic Expertise</h3>
-                    <ul class="space-y-3 text-sm text-gray-300 font-medium">
-                        <li class="flex items-center gap-3"><i class="fas fa-bolt text-[#3b82f6]"></i> High-Retention Viral Editing</li>
-                        <li class="flex items-center gap-3"><i class="fas fa-bolt text-[#3b82f6]"></i> Psychology-Based Viral Hooks</li>
-                        <li class="flex items-center gap-3"><i class="fas fa-bolt text-[#3b82f6]"></i> Pattern Interrupt Transitions</li>
-                        <li class="flex items-center gap-3"><i class="fas fa-bolt text-[#3b82f6]"></i> Dynamic & Trendy Typography</li>
-                        <li class="flex items-center gap-3"><i class="fas fa-bolt text-[#3b82f6]"></i> Cinematic Color Grading & Sound Design</li>
-                    </ul>
-                </div>
-            </div>
-
-            <h3 class="text-center text-xl font-bold mb-6">Simple 3-Step <span class="text-[#3b82f6]">Process</span></h3>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <div class="dark-card p-8 text-center">
-                    <i class="fas fa-cloud-upload-alt text-[#3b82f6] text-3xl mb-4"></i>
-                    <h4 class="font-bold text-sm uppercase mb-2">1. Send Assets</h4>
-                    <p class="text-gray-400 text-xs leading-relaxed">Upload your raw footage and brief through Upwork or Google Drive.</p>
-                </div>
-                <div class="dark-card p-8 text-center border-[#3b82f6]/30">
-                    <i class="fas fa-magic text-[#3b82f6] text-3xl mb-4"></i>
-                    <h4 class="font-bold text-sm uppercase mb-2">2. Magic Happens</h4>
-                    <p class="text-gray-400 text-xs leading-relaxed">I apply viral hooks, clean sound design, and custom motion graphics.</p>
-                </div>
-                <div class="dark-card p-8 text-center">
-                    <i class="fas fa-rocket text-[#3b82f6] text-3xl mb-4"></i>
-                    <h4 class="font-bold text-sm uppercase mb-2">3. Go Viral</h4>
-                    <p class="text-gray-400 text-xs leading-relaxed">Receive your high-retention video in under 48 hours ready to publish.</p>
-                </div>
-            </div>
-        </section>
-
-        <!-- ==================== 6. CONTACT ==================== -->
-        <section id="contact" class="w-full max-w-4xl mx-auto px-6 md:px-12 pt-10">
-            <div class="text-center mb-10">
-                <span class="text-[#3b82f6] text-xs font-bold uppercase tracking-[4px]">Get In Touch</span>
-                <h2 class="text-3xl md:text-5xl font-extrabold mt-2">Ready to Go <span class="text-[#3b82f6]">Viral?</span></h2>
-                <p class="text-gray-400 text-sm max-w-xl mx-auto mt-3">
-                    Choose my tailored video editing package on Upwork or reach out directly to start your next high-retention project within 48 hours.
+        <!-- ==================== 6. READY TO GO VIRAL CTA BOX ==================== -->
+        <section class="w-full max-w-4xl mx-auto px-6 md:px-12 py-10">
+            <div class="dark-card p-8 md:p-12 text-center border-[#3b82f6]/45 shadow-[0_0_50px_rgba(37,99,235,0.15)]">
+                <h2 class="text-2xl md:text-4xl font-extrabold italic tracking-tight mb-2">READY TO GO VIRAL?</h2>
+                <p class="text-xs font-bold uppercase tracking-widest text-[#3b82f6] mb-4">Don't Settle For Boring Content.</p>
+                <p class="text-gray-400 text-xs md:text-sm max-w-xl mx-auto mb-7 leading-relaxed">
+                    "Average content gets scrolled past. I combine rapid-fire pacing, emotional hooks, and elite sound design to keep your audience glued to the screen. Choose my tailored package on Upwork and get your viral-ready video in <span class="text-white underline font-semibold">less than 48 hours</span>."
                 </p>
-            </div>
-
-            <div class="dark-card p-8 md:p-12 text-center border-[#3b82f6]/40 mb-8">
-                <h3 class="text-xl md:text-2xl font-bold mb-3">Book Directly on Upwork</h3>
-                <p class="text-gray-400 text-xs md:text-sm max-w-lg mx-auto mb-7 leading-relaxed">
-                    "Average content gets scrolled past. I combine rapid-fire pacing, emotional hooks, and elite sound design to keep your audience glued to the screen."
-                </p>
-                <a href="https://www.upwork.com/services/product/video-audio-high-retention-talking-head-videos-for-reels-tiktok-and-shorts-2120434649661260821?ref=project_share" target="_blank" rel="noopener noreferrer" class="btn-blue px-8 py-4 text-sm inline-flex items-center gap-2 no-underline inline-block">
+                <a href="https://www.upwork.com/services/product/video-audio-high-retention-talking-head-videos-for-reels-tiktok-and-shorts-2120434649661260821?ref=project_share" target="_blank" rel="noopener noreferrer" class="btn-blue px-8 py-4 text-xs md:text-sm uppercase tracking-wider inline-flex items-center gap-2 no-underline">
                     Start Your Project Now <i class="fas fa-arrow-right"></i>
                 </a>
             </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                <a href="mailto:tomicreative8@gmail.com" class="dark-card p-6 text-center block no-underline">
-                    <i class="fas fa-envelope text-[#3b82f6] text-2xl mb-3"></i>
-                    <p class="text-xs font-bold uppercase text-gray-400">Email</p>
-                    <p class="text-xs font-semibold text-white mt-1 break-all">tomicreative8@gmail.com</p>
-                </a>
-                <a href="https://wa.me/251931085360" target="_blank" rel="noopener noreferrer" class="dark-card p-6 text-center block no-underline">
-                    <i class="fab fa-whatsapp text-emerald-500 text-2xl mb-3"></i>
-                    <p class="text-xs font-bold uppercase text-gray-400">WhatsApp</p>
-                    <p class="text-xs font-semibold text-white mt-1">+251 931 085 360</p>
-                </a>
-                <a href="https://www.linkedin.com/in/temesgen-mengesha-6b7a1b43a" target="_blank" rel="noopener noreferrer" class="dark-card p-6 text-center block no-underline">
-                    <i class="fab fa-linkedin text-[#3b82f6] text-2xl mb-3"></i>
-                    <p class="text-xs font-bold uppercase text-gray-400">LinkedIn</p>
-                    <p class="text-xs font-semibold text-white mt-1">Temesgen Mengesha</p>
-                </a>
-            </div>
         </section>
 
-        <!-- ==================== 7. FAQ ==================== -->
-        <section id="faq" class="w-full max-w-4xl mx-auto px-6 md:px-12 pt-10">
-            <div class="text-center mb-10">
-                <span class="text-[#3b82f6] text-xs font-bold uppercase tracking-[4px]">Got Questions?</span>
-                <h2 class="text-3xl md:text-5xl font-extrabold mt-2">Common <span class="text-[#3b82f6]">Questions</span></h2>
+        <!-- ==================== 7. COMMON QUESTIONS (FAQ) ==================== -->
+        <section id="faq" class="w-full max-w-3xl mx-auto px-6 md:px-12 py-12">
+            <div class="text-center mb-8">
+                <span class="text-gray-400 text-xs font-bold uppercase tracking-[4px]">Common Questions</span>
             </div>
 
             <div class="space-y-3">
-                <details class="dark-card p-5 cursor-pointer">
-                    <summary class="flex justify-between items-center font-semibold text-sm">
-                        How long does one video take?
-                        <i class="fas fa-chevron-down text-[#3b82f6]"></i>
+                <details class="dark-card p-5 cursor-pointer group">
+                    <summary class="flex items-center justify-between font-bold text-xs md:text-sm uppercase tracking-wide text-gray-200">
+                        <span>How long does one video take?</span>
+                        <i class="fas fa-chevron-down text-[#3b82f6] transition-transform duration-300"></i>
                     </summary>
-                    <p class="mt-3 text-gray-400 text-xs leading-relaxed">Most videos are delivered within 12–36 hours. Quality and audience retention are always top priorities.</p>
+                    <p class="text-gray-400 text-xs md:text-sm mt-3 leading-relaxed">
+                        Standard turnaround time is 12 to 36 hours per short-form video, depending on complexity and motion graphics requirements.
+                    </p>
                 </details>
-                <details class="dark-card p-5 cursor-pointer">
-                    <summary class="flex justify-between items-center font-semibold text-sm">
-                        Do you provide B-roll and copyright-free music?
-                        <i class="fas fa-chevron-down text-[#3b82f6]"></i>
+
+                <details class="dark-card p-5 cursor-pointer group">
+                    <summary class="flex items-center justify-between font-bold text-xs md:text-sm uppercase tracking-wide text-gray-200">
+                        <span>Do you provide the B-roll and music?</span>
+                        <i class="fas fa-chevron-down text-[#3b82f6] transition-transform duration-300"></i>
                     </summary>
-                    <p class="mt-3 text-gray-400 text-xs leading-relaxed">Yes! I use premium stock libraries for B-roll, overlays, and safe trending audio.</p>
+                    <p class="text-gray-400 text-xs md:text-sm mt-3 leading-relaxed">
+                        Yes! I have access to premium stock footage libraries, copyright-free trending music, and high-impact sound effects (SFX) to elevate your raw footage.
+                    </p>
                 </details>
-                <details class="dark-card p-5 cursor-pointer">
-                    <summary class="flex justify-between items-center font-semibold text-sm">
-                        Do you offer monthly packages or bulk discounts?
-                        <i class="fas fa-chevron-down text-[#3b82f6]"></i>
+
+                <details class="dark-card p-5 cursor-pointer group">
+                    <summary class="flex items-center justify-between font-bold text-xs md:text-sm uppercase tracking-wide text-gray-200">
+                        <span>What if I need a revision?</span>
+                        <i class="fas fa-chevron-down text-[#3b82f6] transition-transform duration-300"></i>
                     </summary>
-                    <p class="mt-3 text-gray-400 text-xs leading-relaxed">Yes, I partner with creators and agencies on batches of 10 to 30+ videos per month with consistent branding.</p>
+                    <p class="text-gray-400 text-xs md:text-sm mt-3 leading-relaxed">
+                        Client satisfaction is my top priority. I include fast, collaborative revisions until you are 100% happy with the pacing, captions, and final look.
+                    </p>
+                </details>
+
+                <details class="dark-card p-5 cursor-pointer group">
+                    <summary class="flex items-center justify-between font-bold text-xs md:text-sm uppercase tracking-wide text-gray-200">
+                        <span>Do you offer ongoing monthly packages or bulk discounts?</span>
+                        <i class="fas fa-chevron-down text-[#3b82f6] transition-transform duration-300"></i>
+                    </summary>
+                    <p class="text-gray-400 text-xs md:text-sm mt-3 leading-relaxed">
+                        Yes! Most of my agency and creator clients work with me on weekly or monthly retainer batches (15–30+ videos/month) with dedicated priority turnaround.
+                    </p>
+                </details>
+
+                <details class="dark-card p-5 cursor-pointer group">
+                    <summary class="flex items-center justify-between font-bold text-xs md:text-sm uppercase tracking-wide text-gray-200">
+                        <span>What software do you use for editing?</span>
+                        <i class="fas fa-chevron-down text-[#3b82f6] transition-transform duration-300"></i>
+                    </summary>
+                    <p class="text-gray-400 text-xs md:text-sm mt-3 leading-relaxed">
+                        I edit natively in Adobe Premiere Pro and create custom animations, UI callouts, and visual hooks in Adobe After Effects.
+                    </p>
                 </details>
             </div>
         </section>
@@ -613,8 +593,9 @@
         <i class="fab fa-upwork text-base"></i> HIRE ME
     </a>
 
-    <footer class="text-center py-6 border-t border-white/5 text-gray-500 text-xs">
-        <p>© 2026 <span class="text-[#3b82f6] font-semibold">Tomi Creative</span> • Temesgen Mengesha. All Rights Reserved.</p>
+    <!-- FOOTER -->
+    <footer class="text-center py-8 border-t border-white/5 text-gray-500 text-xs">
+        <p>© 2026 <span class="text-[#3b82f6] font-semibold">TOMI CREATIVE</span> • TEMESGEN MENGESHA. ALL RIGHTS RESERVED.</p>
     </footer>
 
     <script>
@@ -636,28 +617,6 @@
 
             document.getElementById('section-' + category).classList.remove('hidden');
         }
-
-        // Highlight active nav link on scroll
-        window.addEventListener('scroll', () => {
-            const sections = document.querySelectorAll('section');
-            const navLinks = document.querySelectorAll('.nav-link');
-            let current = '';
-
-            sections.forEach(section => {
-                const sectionTop = section.offsetTop;
-                if (pageYOffset >= sectionTop - 120) {
-                    current = section.getAttribute('id');
-                }
-            });
-
-            navLinks.forEach(link => {
-                link.classList.remove('active');
-                if (link.getAttribute('href') === '#' + current) {
-                    link.classList.add('active');
-                }
-            });
-        });
     </script>
 </body>
 </html>
-```
